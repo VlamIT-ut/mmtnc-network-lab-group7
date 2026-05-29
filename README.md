@@ -217,7 +217,7 @@ LabGK16092024_Group07.pkt
 
 ## 👤 Tác Giả
 
-**[Tên bạn]**  
+** Nguyễn Hữu Văn Lâm **  
 **Môn học:** Mạng Máy Tính Nâng Cao (MMTNC) – Group 7  
 **Bài:** Lab Giữa Kỳ – 16/09/2024
 
