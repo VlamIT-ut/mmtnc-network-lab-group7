@@ -15,7 +15,7 @@
 
 | Hạng Mục | Mô Tả |
 |---|---|
-| **Tác giả** | [Tên bạn] |
+| **Tác giả** | Nguyễn Hữu Văn Lâm |
 | **Môn học** | Mạng Máy Tính Nâng Cao (MMTNC) |
 | **Bài thi** | Lab Giữa Kỳ – 16/09/2024 |
 | **Phạm vi** | 12 yêu cầu, 3 site, toàn bộ tự thực hiện |
