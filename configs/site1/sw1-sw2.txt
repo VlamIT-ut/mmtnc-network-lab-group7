@@ -1,0 +1,117 @@
+! ============================================================
+! SW1 – Access Switch Site 1
+! Group 7 | MMTNC Lab Final Exam
+! ============================================================
+
+enable
+configure terminal
+hostname SW1-Site1
+
+! ── VTP Client ─────────────────────────────────────────────
+vtp mode client
+vtp domain SITE1
+vtp password cisco123
+
+! ── Port Assignments ───────────────────────────────────────
+interface range fa0/1-5
+ switchport mode access
+ switchport access vlan 10
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ spanning-tree portfast
+
+interface range fa0/6-10
+ switchport mode access
+ switchport access vlan 20
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ spanning-tree portfast
+
+interface range fa0/11-15
+ switchport mode access
+ switchport access vlan 30
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ spanning-tree portfast
+
+! ── Shutdown Unused Ports ──────────────────────────────────
+interface range fa0/16-24
+ shutdown
+
+interface range g0/1-2
+ shutdown
+
+! ── Switch Management IP ───────────────────────────────────
+interface vlan 1
+ ip address 192.168.1.164 255.255.255.224
+ no shutdown
+ip default-gateway 192.168.1.161
+
+end
+write memory
+
+! ===========================================================
+
+! ============================================================
+! SW2 – Access Switch Site 1
+! Group 7 | MMTNC Lab Final Exam
+! ============================================================
+
+enable
+configure terminal
+hostname SW2-Site1
+
+! ── VTP Client ─────────────────────────────────────────────
+vtp mode client
+vtp domain SITE1
+vtp password cisco123
+
+! ── Port Assignments ───────────────────────────────────────
+interface range fa0/1-10
+ switchport mode access
+ switchport access vlan 10
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ spanning-tree portfast
+
+interface range fa0/11-15
+ switchport mode access
+ switchport access vlan 20
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ spanning-tree portfast
+
+interface range fa0/16-18
+ switchport mode access
+ switchport access vlan 30
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ spanning-tree portfast
+
+! ── Shutdown Unused Ports ──────────────────────────────────
+interface range fa0/19-24
+ shutdown
+
+interface range g0/1-2
+ shutdown
+
+! ── Switch Management IP ───────────────────────────────────
+interface vlan 1
+ ip address 192.168.1.165 255.255.255.224
+ no shutdown
+ip default-gateway 192.168.1.161
+
+end
+write memory

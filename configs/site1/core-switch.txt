@@ -1,0 +1,97 @@
+! ============================================================
+! CORE SWITCH – Site 1 (Layer 3 Switch)
+! Group 7 | MMTNC Lab Final Exam
+! ============================================================
+
+enable
+configure terminal
+hostname Core-SW-Site1
+
+! ── VLAN Creation ──────────────────────────────────────────
+vlan 1
+vlan 10
+ name HANHCHANH
+vlan 20
+ name KINHDOANH
+vlan 30
+ name GD
+vlan 1000
+ name SERVER
+
+! ── VTP Server ─────────────────────────────────────────────
+vtp mode server
+vtp domain SITE1
+vtp password cisco123
+
+! ── Trunk Ports (to SW1, SW2) ──────────────────────────────
+interface range fa0/1-19
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+
+! ── Enable Layer 3 Routing ─────────────────────────────────
+ip routing
+
+! ── VLAN Interfaces (SVIs) ─────────────────────────────────
+interface vlan 1
+ ip address 192.168.1.161 255.255.255.224
+ ip helper-address 192.168.1.196
+ no shutdown
+
+interface vlan 10
+ ip address 192.168.1.65 255.255.255.192
+ ip helper-address 192.168.1.196
+ no shutdown
+
+interface vlan 20
+ ip address 192.168.1.129 255.255.255.224
+ ip helper-address 192.168.1.196
+ no shutdown
+
+interface vlan 30
+ ip address 192.168.1.49 255.255.255.240
+ ip helper-address 192.168.1.196
+ no shutdown
+
+interface vlan 1000
+ ip address 192.168.1.193 255.255.255.224
+ no shutdown
+
+! ── Server Farm Ports (Access VLAN 1000) ───────────────────
+interface range fa0/20-23
+ switchport mode access
+ switchport access vlan 1000
+
+! ── Uplink to R1 ───────────────────────────────────────────
+interface fa0/24
+ no switchport
+ ip address 10.0.0.2 255.0.0.0
+ no shutdown
+
+! ── EIGRP Routing ──────────────────────────────────────────
+router eigrp 10
+ network 10.0.0.0
+ network 192.168.1.0
+ no auto-summary
+
+! ── Access Control Lists ───────────────────────────────────
+! ACL 101: Block VLAN 10 (Hanh Chanh) from accessing Yahoo (8.8.8.2:80)
+access-list 101 deny tcp any host 8.8.8.2 eq 80
+access-list 101 permit ip any any
+
+interface vlan 10
+ ip access-group 101 in
+
+! ACL 1: Block Google (8.8.8.8) from Server Farm
+access-list 1 deny 8.8.8.8
+access-list 1 permit any
+
+interface vlan 1000
+ ip access-group 1 out
+
+! ── Switch IP for TFTP Backup ──────────────────────────────
+interface vlan 1000
+ ip address 192.168.1.193 255.255.255.224
+ip default-gateway 192.168.1.161
+
+end
+write memory

@@ -1,0 +1,54 @@
+! ============================================================
+! ROUTER R2 – Site 2 Edge Router
+! Group 7 | MMTNC Lab Final Exam
+! ============================================================
+
+enable
+configure terminal
+hostname R2-Site2
+
+! ── WAN Interface ──────────────────────────────────────────
+interface s0/0/0
+ ip address 20.0.0.2 255.0.0.0
+ no shutdown
+
+! ── PPP-CHAP Authentication (R2 <-> R1) ────────────────────
+username R1 password cisco
+interface s0/0/0
+ encapsulation ppp
+ ppp authentication chap
+
+! ── LAN: Router-on-a-Stick ─────────────────────────────────
+interface fa0/0
+ ip address 192.168.2.161 255.255.255.224
+ no shutdown
+
+interface fa0/0.10
+ encapsulation dot1q 10
+ ip address 192.168.2.65 255.255.255.192
+
+interface fa0/0.20
+ encapsulation dot1q 20
+ ip address 192.168.2.129 255.255.255.224
+
+! ── EIGRP Routing ──────────────────────────────────────────
+router eigrp 10
+ network 20.0.0.0
+ network 192.168.2.0
+ no auto-summary
+
+! ── DHCP Server for Site 2 ─────────────────────────────────
+ip dhcp pool HANHCHANH
+ network 192.168.2.64 255.255.255.192
+ default-router 192.168.2.65
+
+ip dhcp pool KINHDOANH
+ network 192.168.2.128 255.255.255.224
+ default-router 192.168.2.129
+
+ip dhcp pool IT
+ network 192.168.2.160 255.255.255.224
+ default-router 192.168.2.161
+
+end
+write memory

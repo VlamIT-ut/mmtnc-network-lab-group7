@@ -1,0 +1,63 @@
+! ============================================================
+! SW3 – Access Switch Site 2
+! Group 7 | MMTNC Lab Final Exam
+! ============================================================
+
+enable
+configure terminal
+hostname SW3-Site2
+
+! ── VLAN Creation (không dùng VTP – Site 2 độc lập) ────────
+vlan 10
+ name HANHCHANH
+vlan 20
+ name KINHDOANH
+
+! ── Port Assignments ───────────────────────────────────────
+interface range fa0/1-10
+ switchport mode access
+ switchport access vlan 10
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ spanning-tree portfast
+
+interface range fa0/11-15
+ switchport mode access
+ switchport access vlan 20
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ spanning-tree portfast
+
+! ── VLAN 1 (IT) – Còn lại ──────────────────────────────────
+interface range fa0/16-23
+ switchport mode access
+ switchport access vlan 1
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ spanning-tree portfast
+
+! ── Trunk Port → R2 ────────────────────────────────────────
+interface fa0/24
+ switchport mode trunk
+
+! ── Shutdown Unused Ports ──────────────────────────────────
+interface range fa0/17-23
+ shutdown
+
+interface range g0/1-2
+ shutdown
+
+! ── Switch Management IP ───────────────────────────────────
+interface vlan 1
+ ip address 192.168.2.163 255.255.255.224
+ no shutdown
+ip default-gateway 192.168.2.161
+
+end
+write memory

@@ -1,0 +1,57 @@
+name: ✅ Validate Network Configs
+
+on:
+  push:
+    branches: [ main, develop ]
+    paths:
+      - 'configs/**'
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate-configs:
+    runs-on: ubuntu-latest
+    name: Lint & Validate IOS Configs
+
+    steps:
+      - name: 📥 Checkout repository
+        uses: actions/checkout@v4
+
+      - name: 🔍 Check config file structure
+        run: |
+          echo "=== Checking required config files ==="
+          files=(
+            "configs/site1/core-switch.txt"
+            "configs/site1/sw1-sw2.txt"
+            "configs/site2/r2.txt"
+            "configs/site2/sw3.txt"
+            "configs/site3/r3.txt"
+            "configs/r1.txt"
+          )
+          for f in "${files[@]}"; do
+            if [ -f "$f" ]; then
+              echo "✅ Found: $f"
+            else
+              echo "❌ Missing: $f"
+              exit 1
+            fi
+          done
+
+      - name: 🔐 Verify security keywords present
+        run: |
+          echo "=== Checking PPP-CHAP config ==="
+          grep -q "ppp authentication chap" configs/r1.txt && echo "✅ R1 CHAP OK" || echo "⚠️  R1 CHAP missing"
+          grep -q "ppp authentication chap" configs/site2/r2.txt && echo "✅ R2 CHAP OK" || echo "⚠️  R2 CHAP missing"
+
+      - name: 🌐 Verify NAT config
+        run: |
+          echo "=== Checking NAT config ==="
+          grep -q "ip nat inside source" configs/r1.txt && echo "✅ R1 NAT OK"
+          grep -q "ip nat inside source static" configs/r1.txt && echo "✅ R1 Static NAT OK"
+
+      - name: 📋 Summary
+        run: |
+          echo "===================================="
+          echo "  Network Config Validation Complete"
+          echo "  Group 7 – MMTNC Lab Final"
+          echo "===================================="

@@ -1,0 +1,52 @@
+! ============================================================
+! ROUTER R1 – WAN Hub (Site 1 Edge Router)
+! Group 7 | MMTNC Lab Final Exam
+! ============================================================
+
+enable
+configure terminal
+hostname R1-Site1
+
+! ── Interfaces ─────────────────────────────────────────────
+interface fa0/0
+ ip address 10.0.0.1 255.0.0.0
+ ip nat inside
+ no shutdown
+
+interface s0/0/0
+ ip address 20.0.0.1 255.0.0.0
+ ip nat inside
+ no shutdown
+
+interface s0/0/1
+ ip address 200.0.0.6 255.0.0.0
+ ip nat outside
+ no shutdown
+
+! ── PPP-CHAP Authentication (R1 <-> R2) ────────────────────
+username R2 password cisco
+interface s0/0/0
+ encapsulation ppp
+ ppp authentication chap
+
+! ── EIGRP Routing ──────────────────────────────────────────
+router eigrp 10
+ network 10.0.0.0
+ network 20.0.0.0
+ network 192.168.1.0
+ network 0.0.0.0       ! Redistribute default route to R2 + Core
+ no auto-summary
+
+! ── Default Route (to Internet/VPN) ───────────────────────
+ip route 0.0.0.0 0.0.0.0 s0/0/1
+
+! ── NAT Dynamic PAT (Site 1 Internet Access) ───────────────
+access-list 100 deny ip 192.168.1.0 0.0.0.255 192.168.3.0 0.0.0.255
+access-list 100 permit ip 192.168.1.0 0.0.0.255 any
+ip nat inside source list 100 interface s0/0/1 overload
+
+! ── NAT Static (Web Server – Public Access Port 80) ────────
+ip nat inside source static tcp 192.168.1.194 80 200.0.0.6 80
+
+end
+write memory
