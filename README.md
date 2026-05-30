@@ -11,7 +11,7 @@
 
 ## 📋 Tổng Quan Dự Án
 
-Đây là dự án cá nhân – thiết kế và triển khai **toàn bộ** hạ tầng mạng doanh nghiệp đa site cho môn **Mạng Máy Tính Nâng Cao**. Hệ thống bao gồm 3 chi nhánh (Site 1, 2, 3) được kết nối qua WAN, áp dụng đầy đủ các công nghệ mạng doanh nghiệp thực tế — toàn bộ từ thiết kế, cấu hình đến kiểm thử đều do **tôi thực hiện độc lập**.
+Đây là dự án – thiết kế và triển khai **toàn bộ** hạ tầng mạng doanh nghiệp đa site cho môn **Mạng Máy Tính Nâng Cao**. Hệ thống bao gồm 3 chi nhánh (Site 1, 2, 3) được kết nối qua WAN, áp dụng đầy đủ các công nghệ mạng doanh nghiệp thực tế — toàn bộ từ thiết kế, cấu hình đến kiểm thử đều do **tôi thực hiện độc lập**.
 
 | Hạng Mục | Mô Tả |
 |---|---|
@@ -221,8 +221,5 @@ LabGK16092024_Group07.pkt
 **Môn học:** Mạng Máy Tính Nâng Cao (MMTNC) – Group 7  
 **Bài:** Lab Giữa Kỳ – 16/09/2024
 
-> Toàn bộ dự án — từ thiết kế subnet, cấu hình thiết bị, đến kiểm thử tích hợp — được thực hiện độc lập.
-
 ---
 
-*Mọi thay đổi cấu hình được commit rõ ràng theo convention. Xem `GITHUB_SETUP.md` để biết thêm chi tiết.*
